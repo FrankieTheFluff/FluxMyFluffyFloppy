@@ -28,6 +28,10 @@ Release notes
 # flag templates (issue 6)
 # Email: Would it be possible to have an option, either checkbox or command, to have your program make a sound when the current task is finished.
 
+v5.2.10 - 2026-12-28
++ Arguments: Freely set "--tracks" (cyl, heads,...)
+- Bugfix: Corrected arguments in the dropdown fields: HFE version, PLL, Densel, Cylinders
+
 v5.2.9 - 2026-09-12
 + Read-Template v5.00: Added file destination parameters
 

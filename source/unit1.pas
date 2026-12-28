@@ -594,20 +594,39 @@ end;
 
 function Trackset(aCommand: string; aCyl: string; aHeads: string; aSteps: string; aHSwap: boolean; aFlippy: string):string;
 var
-  cmd : string;
+  cmd: string;
+
+  procedure AddParam(const aParam: string);
+  begin
+    if cmd <> '' then
+      cmd := cmd + ':' + aParam
+    else
+      cmd := aParam;
+  end;
+
 begin
   cmd := '';
-  cmd := cmd + aCommand;
-  cmd := cmd + 'c=' + aCyl;
-  if aHeads <> '' then
-    cmd := cmd + ':h=' + aHeads;
-  if aSteps <> '' then
-    cmd := cmd + ':step=' + aSteps;
-  if aHSwap = true then
-    cmd := cmd + ':hswap';
-  if aFlippy <> '' then
-    cmd := cmd + ':' + aFlippy;
-  result := cmd;
+
+  if Trim(aCyl) <> '' then
+    AddParam('c=' + Trim(aCyl));
+
+  if Trim(aHeads) <> '' then
+    AddParam('h=' + Trim(aHeads));
+
+  if Trim(aSteps) <> '' then
+    AddParam('step=' + Trim(aSteps));
+
+  if aHSwap then
+    AddParam('hswap');
+
+  if Trim(aFlippy) <> '' then
+    AddParam(Trim(aFlippy));
+
+  // Nur wenn mindestens ein Parameter gesetzt wurde, aCommand (' --tracks=') voranstellen
+  if cmd <> '' then
+    Result := aCommand + cmd
+  else
+    Result := '';
 end;
 
 function SelectFile(title, defaultDir, Filter: String): String;
@@ -651,8 +670,8 @@ var
   gw :string;
 begin
   sAppName := 'FluxMyFluffyFloppy ';
-  sAppVersion := 'v5.2.9';
-  sAppDate := '2026-09-12';
+  sAppVersion := 'v5.2.10';
+  sAppDate := '2026-12-28';
   sAppVersion_ReadTmpl := 'v5.00';
   sAppVersion_WriteTmpl := 'v4.00';
   AboutGW := 'Requires "Greaseweazle v1.23+" (and optional "diskdefs_.cfg")';
@@ -4317,12 +4336,6 @@ begin
   // Use all arguments ?
   If mnuArguments.Checked = true then
    begin
-    if cbReadTplCyls.Text <> '' then                       //Trackset
-     begin
-      cbReadTplHeads.Enabled := true;
-      cbReadTplSteps.Enabled := true;
-      cbReadTplHSwap.Enabled := true;
-      cbReadTplFlippy.Enabled := true;
       cmd := cmd + Trackset(' --tracks=',cbReadTplCyls.Text,cbReadTplHeads.Text,cbReadTplSteps.Text,cbReadTplHSwap.Checked,cbReadTplFlippy.Text);
       if cbReadTplFlippy.Text <> '' then
        begin
@@ -4331,15 +4344,7 @@ begin
        end
       else
        cbReadTplFlippyReverse.Enabled := false;
-      end;
-    if cbReadTplCyls.Text = '' then                       //Trackset
-     begin
-      cbReadTplHeads.Enabled := false;
-      cbReadTplSteps.Enabled := false;
-      cbReadTplHSwap.Enabled := false;
-      cbReadTplFlippy.Enabled := false;
-      cbReadTplFlippyReverse.Enabled := false;
-     end;
+
     if cbReadTplRevs.Text <> '' then
      begin
       cmd := cmd + ' --revs=' + cbReadTplRevs.Text;
@@ -4374,11 +4379,11 @@ begin
      end;
     if cbReadTplPLL.Text <> '' then
      begin
-      cmd := cmd + ' --pll ' + cbReadTplPLL.Text;
+      cmd := cmd + ' --pll=' + cbReadTplPLL.Text;
      end;
     if cbReadTplDD.Text <> '' then
      begin
-      cmd := cmd + ' --densel ' + cbReadTplDD.Text;
+      cmd := cmd + ' --densel=' + cbReadTplDD.Text;
      end;
    end;
    if cbReadPreview.text <> '' then cmd := cmd + ' "' + Dircheck(edReadDirDest.Text) + cbReadPreview.text + '"';
@@ -4409,13 +4414,7 @@ begin
    // Use all arguments ?
    If mnuArguments.Checked = true then
     begin
-      if cbWriteTplCyls.Text <> '' then
-       begin
-        cbWriteTplHeads.Enabled := true;
-        cbWriteTplSteps.Enabled := true;
-        cbWriteTplHSwap.Enabled := true;
-        cbWriteTplFlippy.Enabled := true;
-        cmd := cmd + Trackset(' --tracks=',cbWriteTplCyls.Text,cbWriteTplHeads.Text,cbWriteTplSteps.Text,cbWriteTplHSwap.Checked,cbWriteTplFlippy.Text);
+       cmd := cmd + Trackset(' --tracks=',cbWriteTplCyls.Text,cbWriteTplHeads.Text,cbWriteTplSteps.Text,cbWriteTplHSwap.Checked,cbWriteTplFlippy.Text);
         if cbWriteTplFlippy.Text <> '' then
          begin
           cbWriteTplFlippyReverse.Enabled := true;
@@ -4423,15 +4422,6 @@ begin
          end
         else
          cbWriteTplFlippyReverse.Enabled := false;
-       end;
-      if cbWriteTplCyls.Text = '' then                       //Trackset
-       begin
-        cbWriteTplHeads.Enabled := false;
-        cbWriteTplSteps.Enabled := false;
-        cbWriteTplHSwap.Enabled := false;
-        cbWriteTplFlippy.Enabled := false;
-        cbWriteTplFlippyReverse.Enabled := false;
-       end;
       if cbWriteTplPreErase.Checked = true then
        begin
         cmd := cmd + ' --pre-erase ';
@@ -4462,7 +4452,7 @@ begin
        end;
       if cbWriteTplDensel.Text <> '' then
        begin
-        cmd := cmd + ' --densel ' + cbWriteTplDensel.Text;
+        cmd := cmd + ' --densel=' + cbWriteTplDensel.Text;
        end;
       if cbWriteTplTplTP43Pin2.Checked then
        begin
@@ -4495,10 +4485,7 @@ begin
     // Use all arguments ?
     If mnuArguments.Checked = true then
      begin
-       if cbConvTracksetCyls.Text <> '' then
-        begin
-          cmd := cmd + Trackset(' --tracks=',cbConvTracksetCyls.Text,cbConvTracksetHeads.Text,cbConvTracksetSteps.Text,cbConvTracksetHSwap.Checked,cbConvTracksetFlippy.Text);
-        end;
+       cmd := cmd + Trackset(' --tracks=',cbConvTracksetCyls.Text,cbConvTracksetHeads.Text,cbConvTracksetSteps.Text,cbConvTracksetHSwap.Checked,cbConvTracksetFlippy.Text);
        if cbConvOutTracksetCyls.Text <> '' then
         begin
          cmd := cmd + Trackset(' --out-tracks=',cbConvOutTracksetCyls.Text,cbConvOutTracksetHeads.Text,cbConvOutTracksetSteps.Text,cbConvOutTracksetHSwap.Checked,cbConvOutTracksetFlippy.Text);
@@ -4520,7 +4507,7 @@ begin
         end;
       if cbConvPLL.Text <> '' then
        begin
-        cmd := cmd + ' --pll ' + cbConvPLL.Text;
+        cmd := cmd + ' --pll=' + cbConvPLL.Text;
        end;
       if cbConvIndexMarks.Text <> '' then
        begin

@@ -655,8 +655,9 @@ object Form1: TForm1
                 ItemHeight = 15
                 Items.Strings = (
                   ''
+                  'period=1:phase=10'
                   'period=5:phase=60'
-                  'period=5:phase=60:lowpass=2.5us'
+                  'period=5:phase=60:lowpass=2500ns'
                 )
                 ParentShowHint = False
                 ShowHint = True
@@ -709,7 +710,6 @@ object Form1: TForm1
                   '0-79'
                   '0-80'
                   '0-81'
-                  '0-81/2'
                   '0-82'
                   '0-83'
                   '0-39'
@@ -733,7 +733,6 @@ object Form1: TForm1
                 Height = 23
                 Top = 26
                 Width = 63
-                Enabled = False
                 ItemHeight = 15
                 ItemIndex = 0
                 Items.Strings = (
@@ -758,7 +757,6 @@ object Form1: TForm1
                 Height = 23
                 Top = 51
                 Width = 63
-                Enabled = False
                 ItemHeight = 15
                 ItemIndex = 0
                 Items.Strings = (
@@ -786,7 +784,6 @@ object Form1: TForm1
                 Top = 77
                 Width = 96
                 Caption = 'Side 1 as side 0'
-                Enabled = False
                 TabOrder = 12
                 OnChange = cbReadTplHSwapChange
               end
@@ -803,7 +800,6 @@ object Form1: TForm1
                 Height = 23
                 Top = 102
                 Width = 110
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -827,7 +823,6 @@ object Form1: TForm1
                 Hint = 'Reverse flippy'
                 Top = 128
                 Width = 18
-                Enabled = False
                 ParentShowHint = False
                 ShowHint = True
                 TabOrder = 14
@@ -1129,7 +1124,9 @@ object Form1: TForm1
                 ItemHeight = 15
                 Items.Strings = (
                   ''
+                  '::version=1'
                   '::version=3'
+                  '::version=3:uniform'
                 )
                 ParentShowHint = False
                 ShowHint = True
@@ -1574,7 +1571,6 @@ object Form1: TForm1
                   '0-79'
                   '0-80'
                   '0-81'
-                  '0-81/2'
                   '0-82'
                   '0-83'
                   '0-39'
@@ -1600,7 +1596,6 @@ object Form1: TForm1
                 Top = 26
                 Width = 63
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -1625,7 +1620,6 @@ object Form1: TForm1
                 Top = 51
                 Width = 63
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -1650,7 +1644,6 @@ object Form1: TForm1
                 Top = 77
                 Width = 96
                 Caption = 'Side 1 as side 0'
-                Enabled = False
                 TabOrder = 12
                 OnChange = cbWriteTplHSwapChange
               end
@@ -1668,7 +1661,6 @@ object Form1: TForm1
                 Top = 102
                 Width = 110
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -1692,7 +1684,6 @@ object Form1: TForm1
                 Hint = 'Reverse flippy'
                 Top = 128
                 Width = 18
-                Enabled = False
                 ParentShowHint = False
                 ShowHint = True
                 TabOrder = 14
@@ -1941,6 +1932,7 @@ object Form1: TForm1
                 ItemHeight = 15
                 Items.Strings = (
                   ''
+                  'period=1:phase=10'
                   'period=5:phase=60'
                 )
                 TabOrder = 1
@@ -1999,7 +1991,6 @@ object Form1: TForm1
                   '0-79'
                   '0-80'
                   '0-81'
-                  '0-81/2'
                   '0-82'
                   '0-83'
                   '0-39'
@@ -2025,7 +2016,6 @@ object Form1: TForm1
                 Top = 51
                 Width = 70
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -2050,7 +2040,6 @@ object Form1: TForm1
                 Top = 77
                 Width = 70
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -2075,7 +2064,6 @@ object Form1: TForm1
                 Top = 102
                 Width = 96
                 Caption = 'Side 1 as side 0'
-                Enabled = False
                 TabOrder = 6
                 OnClick = cbConvTracksetHSwapClick
               end
@@ -2093,7 +2081,6 @@ object Form1: TForm1
                 Top = 128
                 Width = 110
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -2132,7 +2119,6 @@ object Form1: TForm1
                   '0-79'
                   '0-80'
                   '0-81'
-                  '0-81/2'
                   '0-82'
                   '0-83'
                   '0-39'
@@ -2158,7 +2144,6 @@ object Form1: TForm1
                 Top = 51
                 Width = 70
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -2183,7 +2168,6 @@ object Form1: TForm1
                 Top = 77
                 Width = 70
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -2208,7 +2192,6 @@ object Form1: TForm1
                 Top = 102
                 Width = 96
                 Caption = 'Side 1 as side 0'
-                Enabled = False
                 TabOrder = 11
                 OnClick = cbConvOutTracksetHSwapClick
               end
@@ -2226,7 +2209,6 @@ object Form1: TForm1
                 Top = 128
                 Width = 110
                 DropDownCount = 11
-                Enabled = False
                 ItemHeight = 15
                 Items.Strings = (
                   ''
@@ -2250,7 +2232,6 @@ object Form1: TForm1
                 Hint = 'Reverse flippy'
                 Top = 152
                 Width = 18
-                Enabled = False
                 ParentShowHint = False
                 ShowHint = True
                 TabOrder = 13
