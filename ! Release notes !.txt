@@ -29,6 +29,7 @@ Release notes
 # Email: Would it be possible to have an option, either checkbox or command, to have your program make a sound when the current task is finished.
 
 v5.2.10 - 2026-12-28
++ Updated diskdefs (2026-12-16)
 + Arguments: Freely set "--tracks" (cyl, heads,...)
 - Bugfix: Corrected arguments in the dropdown fields: HFE version, PLL, Densel, Cylinders
 
